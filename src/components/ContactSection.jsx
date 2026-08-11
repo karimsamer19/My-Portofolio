@@ -7,7 +7,7 @@ import {
   Send,
   Locate,
 } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import { cn } from "../lib/utils";
 import { useToast } from "../hooks/use-toast";
 
@@ -18,27 +18,34 @@ function ContactSection() {
   const handleEmail = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+
+    setIsSubmitting(true);
 
     try {
-      await fetch("https://formsubmit.co/ajax/karim.samer19@gmail.com", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
+
+      if (!res.ok) throw new Error("Failed to send");
+
       e.target.reset();
-    } catch (err) {
-      console.log(err);
-    }
-    setIsSubmitting(true);
-    setTimeout(() => {
       toast({
         title: "Message Sent!",
         description: "Thank you for your Message. I'll get back to you soon.",
       });
+    } catch (err) {
+      console.error(err);
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or email me directly.",
+        variant: "danger",
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
   return (
     <section id="contact" className="py-24 px-4 relatvie bg-secondary/30">
@@ -193,7 +200,7 @@ function ContactSection() {
                 type="submit"
                 className={cn(
                   "cosmic-button w-full flex items-center justify-center gap-2 cursor-pointer",
-                  ""
+                  "",
                 )}
                 disabled={isSubmitting}
               >

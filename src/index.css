@@ -69,6 +69,7 @@
 
     --primary: 250 47% 60%;
     --primary-foreground: 210 40% 98%;
+    --border: 214 32% 91%; /* رمادي فاتح مناسب لـ light mode */
   }
   .dark {
     --background: 222 47% 4%;
@@ -78,6 +79,7 @@
 
     --primary: 250 65% 65%;
     --primary-foreground: 217 33% 20%;
+    --border: 217 33% 20%; /* رمادي غامق مناسب لـ dark mode */
   }
 
   * {
@@ -88,7 +90,10 @@
   }
   body {
     @apply bg-background text-foreground transition-colors duration-300;
-    font-feature-settings: "rlig" 1, "calt", 1;
+    font-feature-settings:
+      "rlig" 1,
+      "calt",
+      1;
   }
 }
 

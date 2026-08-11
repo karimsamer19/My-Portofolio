@@ -1,20 +1,8 @@
-import { ArrowRight, ExternalLink, Github, GithubIcon } from "lucide-react";
+import { ArrowRight, ExternalLink, Github } from "lucide-react";
 import { getProjects } from "../services/projects";
 
-import React, { useEffect, useState } from "react";
-
-// const projects = [
-//   {
-//     id: 1,
-//     title: "E-commerce ",
-//     description:
-//       "A Beautiful Full E-commerce Store using React and dummyjson API",
-//     img: "Images/projects/e-commerce.png",
-//     tags: ["React", "dummyjson", "swiper"],
-//     demoUrl: "https://e-commercepojectks.netlify.app",
-//     githubRep: "https://github.com/Karim2-Dev/E-commerce",
-//   },
-// ];
+import { useEffect, useState } from "react";
+import ProjectCardSkeleton from "./ProjectCardSkeleton";
 
 function ProjectsSection() {
   const [projects, setProjects] = useState([]);
@@ -47,7 +35,9 @@ function ProjectsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-2 gap-8">
           {projects.map((project, key) => {
             return loading ? (
-              <p>...loading</p>
+              Array.from({ length: 6 }).map((_, index) => (
+                <ProjectCardSkeleton key={index} />
+              ))
             ) : (
               <div
                 key={key}
