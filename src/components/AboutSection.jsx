@@ -31,7 +31,8 @@ function AboutSection() {
                 Get In Touch
               </a>
               <a
-                href="#"
+                href="/cv.pdf"
+                download="cv.pdf"
                 className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duraiton-300"
               >
                 Download CV
