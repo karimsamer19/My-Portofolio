@@ -7,6 +7,7 @@ import ProjectCardSkeleton from "./ProjectCardSkeleton";
 function ProjectsSection() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  
   async function loadProjects() {
     try {
       const data = await getProjects();
@@ -17,9 +18,12 @@ function ProjectsSection() {
       setLoading(false);
     }
   }
+
   useEffect(() => {
     loadProjects();
   }, []);
+
+
   return (
     <section id="projects" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
@@ -39,6 +43,7 @@ function ProjectsSection() {
                 <ProjectCardSkeleton key={index} />
               ))
             ) : (
+              
               <div
                 key={key}
                 className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"

@@ -13,9 +13,7 @@ export async function getSkills() {
   `,
     )
     .order("created_at", { ascending: false });
-  if (error) {
-    return error;
-  } else {
-    return data;
-  }
+  if (error)  throw error;
+  
+  return data;
 }
